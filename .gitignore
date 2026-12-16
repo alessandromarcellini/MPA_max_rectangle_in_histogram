@@ -1,0 +1,6 @@
+mpa_venv/
+__pycache__/
+experiments/results/
+dataset/data/
+household_power_consumption.txt
+.pytest_cache/
