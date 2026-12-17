@@ -51,6 +51,31 @@ So it is enough to compute all $L_i$ and $R_i$ (the *All Nearest Smaller Values*
 
 4. **Combine.** Each machine computes $h_i (R_i - L_i - 1)$ for its bars and sends its local maximum, with indices, to a coordinator, which returns the global maximum $A^\star$ and $(i^\star, j^\star)$.
 
+## Project structure
+
+- `mpa_solution/`: the MPC algorithm in PySpark (`main.py`, `largest_rectangle_mpc`, 8 rounds)
+- `sequential_solutions/`: monotonic stack, divide and conquer, brute force
+- `dataset/`: `synthetic.py` (synthetic histograms), `cleaning.py` (real data)
+- `tests/`: correctness tests against brute force (`test_sequential.py`, `test_mpa.py`)
+- `experiments/`: `run_experiments.py` and `plot.py`; results in `experiments/results/`
+
+## How to run
+
+Requires Python 3.12 and Java (for PySpark). From the project root:
+
+```bash
+pip install -r requirements.txt
+python dataset/synthetic.py            # -> dataset/data/synthetic/
+python dataset/cleaning.py             # needs household_power_consumption.txt in the project root
+python -m mpa_solution.main            # example of the project description
+python -m pytest tests -q              # correctness tests (MPA_SPARK_CASES=1000 runs all random cases on Spark)
+python -m experiments.run_experiments  # memory, scaling, speedup, rounds, dc (options: --repeats, --n, --full)
+python -m experiments.plot             # figures in experiments/results/*.pdf
+```
+
+Real data: UCI "Individual Household Electric Power Consumption"
+(https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption).
+
 ### Resources
 
 | | Bound |

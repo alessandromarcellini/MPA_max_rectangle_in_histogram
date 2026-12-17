@@ -1,4 +1,5 @@
 """Test inputs: random small histograms and the patterns of the brief."""
+
 import random
 import numpy as np
 from pathlib import Path
@@ -19,6 +20,7 @@ NAMES = [
 ]
 
 def random_cases(count=1000, seed=0):
+    """Random small histograms, used for correctness tests."""
     rnd =  random.Random(seed)
     cases = []
     for _ in range(count):

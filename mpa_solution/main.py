@@ -1,5 +1,6 @@
 """Alg. 1: run the MPC rounds on Spark and count them (one shuffle = one round)."""
 import math
+import time
 from mpa_solution.local_phase import local_phase
 from mpa_solution.build_items import build_items
 from mpa_solution import sample_sort as ss
@@ -27,15 +28,15 @@ def as_spark_step(step):
             yield (dest, ("msg", msg))        # delivered in the next round
     return run
 
-
-# ----------------------------------------------------------------------------------------------------------------
 # one small adapter per round
 def step1(b, st, inbox):
+    """Run the local phase on each machine."""
     local, msgs = local_phase(b, st["block"], st["lo"], st["p"])   # Algorithm 2 Map
     st.update(local)                                                # keep n, B, p, q, seed
     return st, msgs
 
 def step2(b, st, inbox):
+    """Run the sample sort on each machine."""
     M = dict(inbox)                                                 # Algorithm 2 Reduce
     st["items"] = build_items(b, st, M)                             # Algorithm 3
     return st, ss.sample_map(b, st["items"], st["q"], st["seed"])   # Algorithm 4 Map 1
@@ -91,9 +92,9 @@ def largest_rectangle_mpc(sc, h): # sc is the spark context
             }))
          for b in range(p)], p)
 
-    # ---------------------------------------------
-    rounds = 0 # counter for the nunber of rounds
+    rounds, round_times = 0, [] # counter for the nunber of rounds
     for i, step in enumerate(STEPS): # execute each step
+        start = time.perf_counter() # start the timer
         rdd = rdd.partitionBy(p, machine_id) # shuffle
         if i > 0: # don't count the first shuffle as a round (its just the distribution of the histogram between the machines)
             rounds += 1
@@ -101,6 +102,7 @@ def largest_rectangle_mpc(sc, h): # sc is the spark context
         rdd = rdd.mapPartitionsWithIndex(as_spark_step(step)).cache() # make every machine process locally its data with the current step
         if TIME_SINGLE_ROUNDS: # force execution only if we care about the single step time
             rdd.count() # forces execution with a useless rdd action, we need this as spark lazily evaluates the operations and we want to time each round 
+            round_times.append(time.perf_counter() - start) # stop the timer and save the time for this round
 
 
     state0 = rdd.filter(lambda kv: kv[0] == 0 and kv[1][0] == "state").first()[1][1]
@@ -110,6 +112,7 @@ def largest_rectangle_mpc(sc, h): # sc is the spark context
         "left_index": i_star,
         "right_index": j_star,
         "n_rounds": rounds,
+        "round_times": round_times if TIME_SINGLE_ROUNDS else None,
     }
 
 # ----------------------------------------------------------------------------------------------------------------

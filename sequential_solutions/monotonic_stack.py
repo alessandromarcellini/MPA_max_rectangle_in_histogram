@@ -1,3 +1,5 @@
+"""Find the largest rectangle in a histogram using a monotonic stack."""
+
 def largest_rectangle_stack(h):
     """Find the largest rectangle in a histogram using a monotonic stack."""
     n = len(h)

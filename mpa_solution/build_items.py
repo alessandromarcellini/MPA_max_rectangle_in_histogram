@@ -3,6 +3,7 @@
 An item is (direction, block, height, type, bar). Tuples compare
 lexicographically, and QUERY < RECORD puts a query before a record of equal height.
 """
+
 from bisect import bisect_right # binary search for sorted list
 from itertools import accumulate
 

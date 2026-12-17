@@ -1,7 +1,10 @@
+"""Simulate the MPC protocol for a given histogram."""
+
 import math
 from mpa_solution.main import STEPS
 
 def simulate_mpc(h, seed=0):
+    """Simulate the MPC protocol for a given histogram h and return the result and statistics."""
     n = len(h)
     B = math.isqrt(n-1) + 1
     p= -(-n // B) 

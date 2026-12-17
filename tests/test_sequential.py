@@ -1,17 +1,17 @@
 """Sequential baselines vs brute force."""
+
 import pytest
 from sequential_solutions.brute_force import brute_force
 from sequential_solutions.divide_and_conquer import divide_and_conquer
 from sequential_solutions.monotonic_stack import largest_rectangle_stack
 from tests.cases import patterns_cases, dataset_cases, random_cases, is_valid
 
-SMALL = ([("example", [2, 1, 3, 4, 3, 2, 2, 1])] + [(f"random_{i}", h) for i, h in enumerate(random_cases())] + patterns_cases() )
-
+SMALL = ([("example", [2, 1, 3, 4, 3, 2, 2, 1])] + [(f"random_{i}", h) for i, h in enumerate(random_cases())] + patterns_cases())
 DATASET = dataset_cases()
 ALGOS = {"stack": largest_rectangle_stack, "divide_and_conquer": divide_and_conquer}
 
-
 def test_brute_force_example():
+    """The brute force algorithm returns the correct result on the example."""
     result = brute_force([2, 1, 3, 4, 3, 2, 2, 1])
     assert result == (10, 3, 7)
 
