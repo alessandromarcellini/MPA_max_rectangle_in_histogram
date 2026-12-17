@@ -1,12 +1,7 @@
 import numpy as np
-
-from pathlib import Path
-OUT = Path(__file__).parent / "data" / "syntethic"
-OUT.mkdir(parents=True, exist_ok=True)
-import numpy as np
 from pathlib import Path
 
-OUT = Path(__file__).parent / "data" / "syntethic"
+OUT = Path(__file__).parent / "data" / "synthetic"
 OUT.mkdir(parents=True, exist_ok=True)
 
 

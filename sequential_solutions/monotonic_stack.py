@@ -16,5 +16,5 @@ def largest_rectangle_stack(h):
 
 if __name__ == "__main__":
     import numpy as np
-    h = np.loadtxt("dataset/data/equal_n1000.txt").tolist()
+    h = np.loadtxt("dataset/data/synthetic/equal_n1000.txt").tolist()
     print(largest_rectangle_stack(h))
