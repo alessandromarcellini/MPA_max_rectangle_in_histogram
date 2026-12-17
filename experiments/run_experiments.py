@@ -30,13 +30,13 @@ def load(name, n):
 
 
 def median_time(f, *args):
-    """Median wall time of REPEATS calls, and the output of the last one."""
+    """Minimum wall time of REPEATS calls, and the output of the last one."""
     times = []
     for _ in range(REPEATS):
         start = time.perf_counter()
         out = f(*args)
         times.append(time.perf_counter() - start)
-    return statistics.median(times), out
+    return min(times), out
 
 
 def write(name, rows):
@@ -142,7 +142,7 @@ def exp_rounds(n, cores):
         _, steps, _ = simulate(h)
         for s, r in enumerate(steps):
             rows.append({"dataset": name, "n": n, "cores": cores, "step": r["step"],
-                         "spark_time": statistics.median(t[s] for t in spark_times),
+                         "spark_time": min(t[s] for t in spark_times),
                          "local_max": r["local_max"], "local_sum": r["local_sum"],
                          "max_inbox": r["max_inbox"]})
         print(name, "done")

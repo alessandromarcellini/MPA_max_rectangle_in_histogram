@@ -1,3 +1,5 @@
+"""Divide and conquer approach to find the largest rectangle in a histogram."""
+
 import numpy as np
 
 def divide_and_conquer(h, return_depth=False):
